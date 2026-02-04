@@ -47,7 +47,7 @@ module.exports.loginUser = async (req,res)=>{
             return res.status(400).json({ message: 'Please enter all fields' });
         }   
         // Check for existing user
-        const user = await userModel.findOne({ email });
+        const user = await userModel.findOne({email});
         if (!user) {
             return res.status(400).json({ message: 'User does not exist' });
         }   

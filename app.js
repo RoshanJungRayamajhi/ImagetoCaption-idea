@@ -10,7 +10,7 @@ const userRouter = require('./routes/user.route');
 const postRouter = require('./routes/post.route');
 
 const connectDB = require('./db/db');
-connectDB();
+
 
 
 app.use(cookie())
@@ -23,5 +23,6 @@ app.use("/api/posts",postRouter);
 
 app.listen(port, () => {
   console.log(`Server is running on http://localhost:${port}`);
+  connectDB();
  
 });
